@@ -1,0 +1,55 @@
+Provisional virtual display profile for live EEG pilot tests
+Decision date: 3 November 2026
+
+The operator authorized continuing exploratory live tests with real Galea
+EEG before precise Varjo Workspace angular calibration, and requested a
+reasonable provisional geometry estimate. This is an explicit pilot-stage
+assumption, not evidence of calibrated visual angles or completed broader
+commissioning/signal-quality gates.
+
+Profile: varjo_workspace_provisional_v1
+Nominal virtual-equivalent screen: 338 cm wide x 190 cm high.
+Nominal viewing distance: 269 cm.
+At the measured 2560 x 1440 task grid: approximately 35.6 pixels per degree
+near the center. A 3.6-degree SSVEP circle is nominally about 128 pixels;
+this is not a measurement of its retinal angular size.
+
+Basis and assumptions
+Saved ClusterHeight=190 is provisionally treated as one display height;
+LayoutRadius=268.5 is treated as center viewing distance, rounded to 269;
+16:9 aspect gives width approximately 338. A common centimeter-like unit
+is assumed. The saved curvature 101.59 and enabled auto-tilt are ignored by
+the flat frontal approximation. No Varjo Workspace settings were changed.
+Head movement and display repositioning can change the actual mapping.
+
+Implementation
+SSVEP, Face and Flanker now use these nominal defaults in the current
+account workspace, shared editable checkout and future-account template.
+EOEC retains pixel-based text; all four tasks flag future timing records
+as geometry_calibrated=false and geometry_use=exploratory_live_eeg_pilot.
+A profile JSON preserves the source settings, assumptions and estimates.
+User-supplied geometry overrides are labeled unverified rather than being
+mistaken for this profile. Existing task data/timing reports were preserved.
+All main/practice tasks remain fullscreen by default; --windowed is available.
+UDP markers retain the verified localhost port 12340.
+All 27 existing task tests passed after this change.
+
+Deferred calibration items
+- Varjo CLI export requires a Pro license; the current installation rejects it.
+- Units and semantics of the internal saved layout values need validation.
+- Workspace curvature, tilt, display cluster layout and current eye pose.
+- PsychoPy reports 2560 x 1440, while Windows reports 3840 x 2160;
+  DPI/resampling mapping still needs verification.
+- The source presentation measured about 60 Hz, while XR-3 refresh is 90 Hz;
+  compositor cadence and physical stimulus latency remain unvalidated.
+- A gaze-based angular estimate would inherit eye-tracker error.
+- A controlled Unity/OpenXR surface is the more reproducible future route
+  if precise display geometry is required.
+
+Prior live transport checks
+EOEC: codes 11 and 12 persisted in both EEG exports, 15,000 samples apart.
+SSVEP: completed-trial codes 15,20,1,1 matched both EEG exports; the final
+additional 15 belonged to the trial interrupted by Escape.
+These checks establish transport and persistence, not physiological quality
+or exact stimulus timing. A test from the local Galea Windows account is
+still pending.

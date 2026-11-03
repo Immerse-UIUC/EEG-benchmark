@@ -1,0 +1,32 @@
+{
+  "profile_id": "varjo_workspace_provisional_v1",
+  "calibrated": false,
+  "user_authorized_for": "Exploratory live EEG pilot tests pending precise virtual-display calibration",
+  "nominal_width_cm": 338.0,
+  "nominal_height_cm": 190.0,
+  "nominal_viewing_distance_cm": 269.0,
+  "reference_task_resolution_px": [
+    2560,
+    1440
+  ],
+  "assumptions": [
+    "Saved ClusterHeight=190 is treated as approximately one virtual screen height.",
+    "Saved LayoutRadius=268.5 is treated as approximately the eye-to-screen-center distance.",
+    "A common centimeter-like scale and 16:9 display aspect are assumed, not verified.",
+    "Curvature=101.59 and auto-tilt are approximated by a flat, front-facing screen at a reference head position."
+  ],
+  "source_values": {
+    "ClusterHeight": 190,
+    "LayoutRadius": 268.5,
+    "Curvature": 101.59,
+    "AutoTilt": true
+  },
+  "limitations": [
+    "Visual angles are nominal estimates, not calibrated retinal angles.",
+    "Head motion, curvature, tilt, DPI scaling and compositor timing remain unvalidated."
+  ],
+  "estimated_central_horizontal_pixels_per_degree": 35.55927621578033,
+  "estimated_central_vertical_pixels_per_degree": 35.582670476448605,
+  "estimated_flat_screen_horizontal_span_deg": 64.27841388181093,
+  "estimated_flat_screen_vertical_span_deg": 38.90235072918576
+}
