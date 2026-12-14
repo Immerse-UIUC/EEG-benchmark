@@ -323,7 +323,7 @@ def run_experiment(args: argparse.Namespace, repetitions: int) -> int:
                 "display_width_cm": args.display_width_cm,
                 "viewing_distance_cm": args.viewing_distance_cm,
                 "geometry_source": (
-                    "lab_monitor_55cm_default"
+                    "lab_primary_dell_u3225qe"
                     if (args.display_width_cm, args.viewing_distance_cm)
                     == (original.DISPLAY_WIDTH_CM, original.VIEWING_DISTANCE_CM)
                     else "user_supplied_geometry_unverified"

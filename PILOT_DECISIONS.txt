@@ -1,10 +1,12 @@
 December 14 display update
 
-The current lab release uses 55 cm display width and 60 cm viewing distance
-in original SSVEP, SSVEP Block, Face/N170, and Flanker. The default height
-is estimated at 30.94 cm from 16:9. EOEC uses pixel-based text. For a
-different setup, pass measured geometry to the task. For Varjo Workspace
-use independently measured virtual geometry when exact angles are required.
+The current lab release uses the primary Dell U3225QE's 69.73 cm active
+width and a 60 cm viewing distance in SSVEP, SSVEP Block, Face/N170, and
+Flanker. The default height is 39.22 cm based on 16:9. At 150% Windows
+scaling, the fullscreen ruler check used a 2560 x 1440 PsychoPy grid on
+the 3840 x 2160 panel. The operator measured the nominal 6-degree center
+circle at about 6.29 cm across. EOEC uses pixel-based text. For another
+monitor or Varjo Workspace, use geometry measured for that setup.
 
 Historical provisional virtual display profile for November live EEG tests
 Decision date: 3 November 2026
