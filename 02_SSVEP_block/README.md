@@ -21,7 +21,7 @@ The run starts with 1 s of fixation. Each trial presents a single central circle
 
 Each condition occupies one consecutive block. The participant ID assigns one of four orders that balance block position and the preceding condition across groups. Numeric IDs 001–004 use groups 1–4, and the pattern repeats for higher numbers. The same participant keeps the same order across runs. Use `--participant 001 --validate-only` to print an order and reference frame counts at 60 Hz without opening a window.
 
-The circle has a diameter of 6° of visual angle. The background is gray, flicker follows a gray-to-white sinusoid, and the static circle is white. The program estimates the display flip rate from the median flip interval during the first 0.5 s of the initial fixation. It uses flip timestamps to schedule stimulus and fixation durations and advance flicker phase. At a stable 60 Hz, each 5 s stimulus uses approximately 300 frames. At a stable 120 Hz, it uses approximately 600 frames. Display geometry defaults match the windowed `02-SSVEP` setup. Use `--help` for full-screen and calibration options.
+The circle has a nominal diameter of 6° of visual angle. The background is gray, flicker follows a gray-to-white sinusoid, and the static circle is white. The program estimates the display flip rate from the median flip interval during the first 0.5 s of the initial fixation. It uses flip timestamps to schedule stimulus and fixation durations and advance flicker phase. At a stable 60 Hz, each 5 s stimulus uses approximately 300 frames. At a stable 120 Hz, it uses approximately 600 frames. Display width and viewing distance default to the same values as `02-SSVEP`. The lab launcher selects fullscreen. See the [display check](../GALEA_INTEGRATION.md#physical-monitor-check).
 
 ## Practice and data
 
@@ -39,7 +39,7 @@ Main writes one event row per completed stimulus under `02_SSVEP_block/data/sub-
 
 Marker output is opt-in. Add `--send-galea-markers` for the local Galea GUI Marker widget. The default UDP port is 12340 and can be set with `--galea-marker-port`. Start the widget receiver and the EEG recording before starting the task.
 
-Add `--send-lsl-markers` to publish an LSL stream named `GaleaPsychoPyMarkers`. Use `--lsl-stream-name` to set a different name and select that stream alongside Galea EEG in LabRecorder. Install the optional dependencies with `python -m pip install -r requirements-lsl.txt`. UDP-only recordings can use the base environment.
+Add `--send-lsl-markers` to publish an LSL stream named `GaleaPsychoPyMarkers`. Use `--lsl-stream-name` to set a different name and select that stream alongside Galea EEG in LabRecorder. The shared Windows environment includes pylsl. For a separate Python environment running this lab branch, install pylsl alongside the base requirements.
 
 To enable both outputs on the experiment computer, run the main script in the task's Python environment.
 
