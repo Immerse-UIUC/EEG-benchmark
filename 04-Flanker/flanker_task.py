@@ -25,11 +25,11 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 
-# Local display configuration shared with the N170 adaptation.
-# Provisional virtual-equivalent geometry; not a measured Varjo calibration.
-DISPLAY_WIDTH_CM = 338.0
-DISPLAY_HEIGHT_CM = 190.0
-VIEWING_DISTANCE_CM = 269.0
+# Lab monitor width. Height is estimated from a 16:9 aspect ratio.
+# Viewing distance defaults to the original benchmark's 40 cm assumption.
+DISPLAY_WIDTH_CM = 55.0
+DISPLAY_HEIGHT_CM = DISPLAY_WIDTH_CM * 9 / 16
+VIEWING_DISTANCE_CM = 40.0
 DEFAULT_SCREEN_SIZE_PX = (1470, 956)
 DEFAULT_WINDOW_SIZE_PX = (1100, 700)
 NATIVE_SCREEN_SIZE_PX = (2560, 1664)
@@ -1065,7 +1065,12 @@ def run_experiment(args: argparse.Namespace, program_phase: str) -> int:
             "screen_index": args.screen_index,
             "framebuffer_size_px": list(framebuffer_size),
             "requested_window_size_px": list(requested_window_size),
-            "geometry_source": ("varjo_workspace_provisional_v1" if (args.display_width_cm, args.display_height_cm, args.viewing_distance_cm) == (338.0, 190.0, 269.0) else "user_supplied_geometry_unverified"),
+            "geometry_source": (
+                "lab_monitor_55cm_default"
+                if (args.display_width_cm, args.display_height_cm, args.viewing_distance_cm)
+                == (DISPLAY_WIDTH_CM, DISPLAY_HEIGHT_CM, VIEWING_DISTANCE_CM)
+                else "user_supplied_geometry_unverified"
+            ),
             "geometry_calibrated": False,
             "geometry_use": "exploratory_live_eeg_pilot",
             "retina": True,

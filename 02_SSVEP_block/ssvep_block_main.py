@@ -322,6 +322,13 @@ def run_experiment(args: argparse.Namespace, repetitions: int) -> int:
                 "framebuffer_size_px": framebuffer_size,
                 "display_width_cm": args.display_width_cm,
                 "viewing_distance_cm": args.viewing_distance_cm,
+                "geometry_source": (
+                    "lab_monitor_55cm_default"
+                    if (args.display_width_cm, args.viewing_distance_cm)
+                    == (original.DISPLAY_WIDTH_CM, original.VIEWING_DISTANCE_CM)
+                    else "user_supplied_geometry_unverified"
+                ),
+                "geometry_calibrated": False,
                 "fullscreen": args.fullscreen,
                 "screen_index": args.screen_index,
                 "measured_flip_rate_hz": refresh_hz,
