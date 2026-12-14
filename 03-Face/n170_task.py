@@ -31,10 +31,10 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 # Lab monitor width. Height is estimated from a 16:9 aspect ratio.
-# Viewing distance defaults to the original benchmark's 40 cm assumption.
+# The lab's target eye-to-screen distance is 60 cm.
 DISPLAY_WIDTH_CM = 55.0
 DISPLAY_HEIGHT_CM = DISPLAY_WIDTH_CM * 9 / 16
-VIEWING_DISTANCE_CM = 40.0
+VIEWING_DISTANCE_CM = 60.0
 DEFAULT_SCREEN_SIZE_PX = (1470, 956)
 DEFAULT_WINDOW_SIZE_PX = (1100, 700)
 NATIVE_SCREEN_SIZE_PX = (2560, 1664)

@@ -1,11 +1,10 @@
 December 14 display update
 
-The current lab release uses 55 cm as the display width in the degree-based
-tasks: original SSVEP, SSVEP Block, Face/N170, and Flanker. The original
-benchmark's 40 cm viewing distance is the default until the actual distance
-is measured. The default height is estimated at 30.94 cm from 16:9. EOEC
-uses pixel-based text. For a different setup, pass measured geometry to
-the task. The 55 cm width does not establish Varjo Workspace geometry.
+The current lab release uses 55 cm display width and 60 cm viewing distance
+in original SSVEP, SSVEP Block, Face/N170, and Flanker. The default height
+is estimated at 30.94 cm from 16:9. EOEC uses pixel-based text. For a
+different setup, pass measured geometry to the task. For Varjo Workspace
+use independently measured virtual geometry when exact angles are required.
 
 Historical provisional virtual display profile for November live EEG tests
 Decision date: 3 November 2026
