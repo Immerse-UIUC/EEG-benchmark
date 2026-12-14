@@ -845,7 +845,7 @@ def run_experiment(args: argparse.Namespace) -> int:
             "screen_index": args.screen_index,
             "framebuffer_size_px": list(framebuffer_size),
             "requested_window_size_px": list(requested_window_size),
-            "geometry_source": "varjo_workspace_provisional_v1_eoec_uses_pixel_text",
+            "geometry_source": "eoec_uses_pixel_text",
             "geometry_calibrated": False,
             "geometry_use": "exploratory_live_eeg_pilot",
             "background_rgb255": list(BACKGROUND_RGB255),

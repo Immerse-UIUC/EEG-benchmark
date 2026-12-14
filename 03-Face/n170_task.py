@@ -30,13 +30,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Optional
 
-# MacBook Air 13-inch M4 configuration used for local development. PsychoPy's
-# Retina mode expects the current macOS scaled resolution for degree-to-screen
-# conversion; the panel's native resolution is 2560 x 1664 at 224 ppi.
-# Provisional virtual-equivalent geometry; not a measured Varjo calibration.
-DISPLAY_WIDTH_CM = 338.0
-DISPLAY_HEIGHT_CM = 190.0
-VIEWING_DISTANCE_CM = 269.0
+# Active width of the lab's primary Dell U3225QE. Height follows 16:9.
+# The lab's target eye-to-screen distance is 60 cm.
+DISPLAY_WIDTH_CM = 69.73
+DISPLAY_HEIGHT_CM = DISPLAY_WIDTH_CM * 9 / 16
+VIEWING_DISTANCE_CM = 60.0
 DEFAULT_SCREEN_SIZE_PX = (1470, 956)
 DEFAULT_WINDOW_SIZE_PX = (1100, 700)
 NATIVE_SCREEN_SIZE_PX = (2560, 1664)
@@ -1155,7 +1153,12 @@ def run_experiment(args: argparse.Namespace, program_phase: str) -> int:
             "screen_index": args.screen_index,
             "framebuffer_size_px": list(framebuffer_size),
             "requested_window_size_px": list(requested_window_size),
-            "geometry_source": ("varjo_workspace_provisional_v1" if (args.display_width_cm, args.display_height_cm, args.viewing_distance_cm) == (338.0, 190.0, 269.0) else "user_supplied_geometry_unverified"),
+            "geometry_source": (
+                "lab_primary_dell_u3225qe"
+                if (args.display_width_cm, args.display_height_cm, args.viewing_distance_cm)
+                == (DISPLAY_WIDTH_CM, DISPLAY_HEIGHT_CM, VIEWING_DISTANCE_CM)
+                else "user_supplied_geometry_unverified"
+            ),
             "geometry_calibrated": False,
             "geometry_use": "exploratory_live_eeg_pilot",
             "retina": True,
